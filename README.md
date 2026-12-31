@@ -58,3 +58,16 @@ Submitted code is treated as hostile:
    ```bash
    curl http://localhost:4000/health
    ```
+
+## Step 2: Seed & Query Problems
+
+1. Seed the three sample problems into MongoDB (safe to re-run):
+   ```bash
+   cd api
+   npm run seed:problems
+   ```
+2. Query the Problem APIs while `api` is running:
+   ```bash
+   curl http://localhost:4000/api/problems
+   curl http://localhost:4000/api/problems/two-sum
+   ```

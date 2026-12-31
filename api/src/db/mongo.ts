@@ -1,4 +1,4 @@
-import { MongoClient } from "mongodb";
+import { Db, MongoClient } from "mongodb";
 import { getEnv } from "../config/env";
 
 let client: MongoClient | null = null;
@@ -22,6 +22,12 @@ export async function connectMongo(): Promise<MongoClient> {
     connected = true;
   }
   return mongoClient;
+}
+
+export async function getMongoDb(): Promise<Db> {
+  const env = getEnv();
+  const mongoClient = await connectMongo();
+  return mongoClient.db(env.MONGO_DATABASE);
 }
 
 /**
